@@ -6,7 +6,7 @@ services:
     volumes:
       - .:/usr/dev
     working_dir: /usr/dev
-    command: yarn workspace @zthun/romulator-web start
+    command: npm --workspace @zthun/romulator-web start
   romulator-api:
     image: node:lts
     ports:
@@ -17,7 +17,7 @@ services:
       - ${HOME}/.zthunworks/romulator:/root/.zthunworks/romulator
       - ${HOME}/Games:/root/Games
     working_dir: /usr/dev
-    command: yarn workspace @zthun/romulator-api debug
+    command: npm --workspace @zthun/romulator-api run debug
   # Nudging to get file system events
   crumbtrail-nudge-app:
     image: zthun/crumbtrail-cli
