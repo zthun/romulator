@@ -4462,7 +4462,7 @@ __metadata:
     "@zthun/janitor-vite": "npm:^21.2.9"
     "@zthun/lumberjacky-log": "npm:^4.0.13"
     "@zthun/lumberjacky-nest": "npm:^4.0.13"
-    "@zthun/romulator-client": "npm:^1.20.3"
+    "@zthun/romulator-client": "npm:^1.20.4"
     "@zthun/webigail-http": "npm:^5.1.1"
     "@zthun/webigail-rest": "npm:^5.1.1"
     "@zthun/webigail-url": "npm:^5.1.1"
@@ -4485,7 +4485,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@zthun/romulator-client@npm:^1.20.3, @zthun/romulator-client@workspace:packages/romulator-client":
+"@zthun/romulator-client@npm:^1.20.4, @zthun/romulator-client@workspace:packages/romulator-client":
   version: 0.0.0-use.local
   resolution: "@zthun/romulator-client@workspace:packages/romulator-client"
   dependencies:
@@ -4510,7 +4510,7 @@ __metadata:
     "@types/node": "npm:^26.6.11"
     "@zthun/janitor-ts-config": "npm:^21.2.8"
     "@zthun/janitor-vite": "npm:^21.2.9"
-    "@zthun/romulator-client": "npm:^1.20.3"
+    "@zthun/romulator-client": "npm:^1.20.4"
     history: "npm:^5.3.0"
     lodash-es: "npm:^4.18.1"
     typescript: "npm:^6.0.3"
@@ -4536,7 +4536,7 @@ __metadata:
     "@zthun/helpful-react": "npm:^11.0.1"
     "@zthun/janitor-ts-config": "npm:^21.2.8"
     "@zthun/janitor-vite": "npm:^21.2.9"
-    "@zthun/romulator-client": "npm:^1.20.3"
+    "@zthun/romulator-client": "npm:^1.20.4"
     "@zthun/webigail-http": "npm:^5.1.1"
     "@zthun/webigail-rest": "npm:^5.1.1"
     "@zthun/webigail-url": "npm:^5.1.1"
