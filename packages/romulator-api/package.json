@@ -1,6 +1,6 @@
 {
   "name": "@zthun/romulator-api",
-  "version": "1.20.3",
+  "version": "1.20.4",
   "description": "A service for your rom directory for managing media and the directory structure.",
   "author": "Anthony Bonta",
   "license": "MIT",
@@ -32,7 +32,7 @@
     "@zthun/helpful-reflection": "^11.0.1",
     "@zthun/lumberjacky-log": "^4.0.13",
     "@zthun/lumberjacky-nest": "^4.0.13",
-    "@zthun/romulator-client": "^1.20.3",
+    "@zthun/romulator-client": "^1.20.4",
     "@zthun/webigail-http": "^5.1.1",
     "@zthun/webigail-rest": "^5.1.1",
     "@zthun/webigail-url": "^5.1.1",

@@ -1,6 +1,6 @@
 {
   "name": "@zthun/romulator-web",
-  "version": "1.20.3",
+  "version": "1.20.4",
   "description": "Romulator frontend",
   "author": "Anthony Bonta",
   "license": "MIT",
@@ -30,7 +30,7 @@
     "@zthun/helpful-react": "^11.0.1",
     "@zthun/janitor-ts-config": "^21.2.8",
     "@zthun/janitor-vite": "^21.2.9",
-    "@zthun/romulator-client": "^1.20.3",
+    "@zthun/romulator-client": "^1.20.4",
     "@zthun/webigail-http": "^5.1.1",
     "@zthun/webigail-rest": "^5.1.1",
     "@zthun/webigail-url": "^5.1.1",
