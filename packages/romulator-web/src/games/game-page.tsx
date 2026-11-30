@@ -30,6 +30,9 @@ import { ZRomulatorMediaCard } from "../media/media-card.js";
 import { useMediaService } from "../media/media-service.js";
 import { useGame } from "./games-service.mjs";
 
+/**
+ * Renders game metadata, associated media, and a link to the system.
+ */
 export function ZRomulatorGamePage() {
   const { id } = useParams();
   const { error, primary } = useFashionTheme();

@@ -10,6 +10,9 @@ import {
 } from "./jobs-repository.mjs";
 import { ZRomulatorJobsService, ZRomulatorJobsToken } from "./jobs-service.mjs";
 
+/**
+ * Registers the job repository, service, and controller.
+ */
 @Module({
   imports: [ZLoggerModule, ZRomulatorFilesModule],
   controllers: [ZRomulatorJobsController],
@@ -26,11 +29,20 @@ import { ZRomulatorJobsService, ZRomulatorJobsToken } from "./jobs-service.mjs";
   exports: [ZRomulatorJobsToken],
 })
 export class ZRomulatorJobsModule {
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _jobs -
+   *        The job repository to initialize on startup.
+   */
   public constructor(
     @Inject(ZRomulatorJobsRepositoryToken)
     private _jobs: IZRomulatorJobsRepository,
   ) {}
 
+  /**
+   * Initializes the file-backed job repository.
+   */
   public async onModuleInit() {
     await this._jobs.init();
   }

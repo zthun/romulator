@@ -8,6 +8,9 @@ import {
   ZRomulatorConfigsToken,
 } from "./configs-service.mjs";
 
+/**
+ * Registers the settings controller and service.
+ */
 @Module({
   imports: [ZFileSystemModule, ZLoggerModule],
   controllers: [ZRomulatorConfigsController],

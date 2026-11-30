@@ -7,6 +7,9 @@ import { ZRomulatorJobsModule } from "../jobs/jobs-module.mjs";
 import { ZRomulatorMediaModule } from "../media/media-module.mjs";
 import { ZRomulatorSystemsModule } from "../systems/systems-module.mjs";
 
+/**
+ * Composes the NestJS modules that serve the Romulator API.
+ */
 @Module({
   imports: [
     ZRomulatorSystemsModule,

@@ -19,6 +19,9 @@ import { ZRomulatorSystemsPage } from "../systems/systems-page.js";
 import { ZRomulatorAvatar } from "./app-avatar.js";
 import { ZRomulatorTitle } from "./app-title.js";
 
+/**
+ * Renders the application shell, navigation, and routes.
+ */
 export function ZRomulatorApp() {
   return (
     <ZFashionThemeContext value={theme}>

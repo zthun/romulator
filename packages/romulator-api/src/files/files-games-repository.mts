@@ -13,6 +13,9 @@ import { ZRomulatorFilesRepositoryToken } from "./files-repository.mjs";
 import type { IZRomulatorFilesSystemsRepository } from "./files-systems-repository.mjs";
 import { ZRomulatorFilesSystemsRepositoryToken } from "./files-systems-repository.mjs";
 
+/**
+ * The injection token for the game catalog repository.
+ */
 export const ZRomulatorFilesGamesRepositoryToken = Symbol(
   "files-games-repository",
 );
@@ -23,20 +26,28 @@ export const ZRomulatorFilesGamesRepositoryToken = Symbol(
  */
 export interface IZRomulatorFilesGamesRepository {
   /**
-   * Reads all of the games in the games directory.
-   *
-   * Game targets are determined by the extensions in system.json.
+   * Matches game files by each system’s configured extensions and enriches them
+   * with entries in `.info/<system>.json`.
    *
    * @returns
-   *        A list of all the games that are in the games
-   *        directory decorated with the content data in the matching
-   *        system json file in the .info directory.
+   *        A map of game records keyed by game ID.
    */
   games(): Promise<Map<string, IZRomulatorGame>>;
 }
 
+/**
+ * Builds game records by matching game files to metadata for each system.
+ */
 @Injectable()
 export class ZRomulatorFilesGamesRepository implements IZRomulatorFilesGamesRepository {
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _systemsRepository -
+   *        The system catalog that supplies allowed file extensions.
+   * @param _filesRepository -
+   *        The file index used to find game files and read their metadata.
+   */
   public constructor(
     @Inject(ZRomulatorFilesSystemsRepositoryToken)
     private readonly _systemsRepository: IZRomulatorFilesSystemsRepository,
@@ -44,6 +55,7 @@ export class ZRomulatorFilesGamesRepository implements IZRomulatorFilesGamesRepo
     private readonly _filesRepository: IZRomulatorFilesRepository,
   ) {}
 
+  /** {@inheritDoc IZRomulatorFilesGamesRepository.games} */
   public async games(): Promise<Map<string, IZRomulatorGame>> {
     function hasPath(entry: unknown): entry is { path: string } {
       return typeof get(entry, "path") === "string";

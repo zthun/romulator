@@ -8,6 +8,9 @@ import {
   ZRomulatorGamesToken,
 } from "./games-service.mjs";
 
+/**
+ * Registers the game catalog controller and service.
+ */
 @Module({
   imports: [ZRomulatorFilesModule, ZLoggerModule],
   controllers: [ZRomulatorGamesController],

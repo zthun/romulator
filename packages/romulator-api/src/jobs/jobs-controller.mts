@@ -9,14 +9,32 @@ import { ZHttpCodeClient, ZHttpCodeSuccess } from "@zthun/webigail-http";
 import type { IZRomulatorJobsService } from "./jobs-service.mjs";
 import { ZRomulatorJobsToken } from "./jobs-service.mjs";
 
+/**
+ * Handles HTTP requests under `/api/jobs`.
+ */
 @ApiTags("Jobs")
 @Controller("jobs")
 export class ZRomulatorJobsController {
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _jobs -
+   *        The service that handles jobs requests.
+   */
   public constructor(
     @Inject(ZRomulatorJobsToken)
     private readonly _jobs: IZRomulatorJobsService,
   ) {}
 
+  /**
+   * Lists jobs.
+   *
+   * @param params -
+   *        The HTTP query parameters for the page.
+   *
+   * @returns
+   *        The requested page and total matching count.
+   */
   @ApiQuery({
     name: "page",
     required: false,
@@ -59,6 +77,19 @@ export class ZRomulatorJobsController {
     return this._jobs.list(request);
   }
 
+  /**
+   * Retrieves a job by ID.
+   *
+   * @param id -
+   *        The identifier of the requested record.
+   *
+   * @returns
+   *        The matching record.
+   *
+   * @throws
+   *        The promise rejects with a `NotFoundException` when the record
+   *        cannot be found.
+   */
   @ApiParam({
     type: "string",
     name: "id",

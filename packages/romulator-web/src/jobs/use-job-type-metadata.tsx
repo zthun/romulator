@@ -5,6 +5,15 @@ import { firstDefined, ZEnumInfoBuilder } from "@zthun/helpful-fn";
 import { ZJobType } from "@zthun/romulator-client";
 import { useMemo } from "react";
 
+/**
+ * Gets the display label, description, and icon for a job type.
+ *
+ * @param type -
+ *        The job type, which defaults to unknown.
+ *
+ * @returns
+ *        The display metadata for the type.
+ */
 export function useJobTypeMetadata(type?: ZJobType) {
   const _type = firstDefined(ZJobType.Unknown, type);
   const lookup: Record<ZJobType, IZEnumInfo<ZJobType>> = useMemo(

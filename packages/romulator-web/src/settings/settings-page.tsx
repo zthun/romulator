@@ -18,6 +18,9 @@ import { useState } from "react";
 
 import { useSettingsService } from "./settings-service.mjs";
 
+/**
+ * Renders the available settings groups.
+ */
 export function ZRomulatorSettingsPage() {
   const { body } = useFashionTheme();
   const navigate = useNavigate();

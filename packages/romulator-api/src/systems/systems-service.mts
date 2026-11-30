@@ -21,17 +21,54 @@ import { isSystemId } from "@zthun/romulator-client";
 import type { IZRomulatorFilesSystemsRepository } from "../files/files-systems-repository.mjs";
 import { ZRomulatorFilesSystemsRepositoryToken } from "../files/files-systems-repository.mjs";
 
+/**
+ * The injection token for the systems service.
+ */
 export const ZRomulatorSystemsToken = Symbol("romulator-systems-service");
 
+/**
+ * The browser service for retrieving systems.
+ */
 export interface IZRomulatorSystemsService {
+  /**
+   * Queries systems.
+   *
+   * @param req -
+   *        The paging, filtering, search, and sorting options.
+   *
+   * @returns
+   *        The requested page and total matching count.
+   */
   list(req: IZDataRequest): Promise<IZPage<IZRomulatorSystem>>;
+  /**
+   * Looks up a system by ID.
+   *
+   * @param id -
+   *        The identifier of the requested record.
+   *
+   * @returns
+   *        The matching record.
+   *
+   * @throws
+   *        The promise rejects with a `NotFoundException` when the system ID is
+   *        unsupported or the system cannot be found.
+   */
   get(id: string): Promise<IZRomulatorSystem>;
 }
 
+/**
+ * Queries the systems API through an HTTP service.
+ */
 @Injectable()
 export class ZRomulatorSystemsService implements IZRomulatorSystemsService {
   private _logger: IZLogger;
 
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _http -
+   *        The HTTP service used to access the API.
+   */
   public constructor(
     @Inject(ZRomulatorFilesSystemsRepositoryToken)
     private readonly _systemsRepository: IZRomulatorFilesSystemsRepository,
@@ -41,6 +78,7 @@ export class ZRomulatorSystemsService implements IZRomulatorSystemsService {
     this._logger = new ZLoggerContext("ZRomulatorSystemsService", logger);
   }
 
+  /** {@inheritDoc IZRomulatorSystemsService.list} */
   public async list(req: IZDataRequest): Promise<IZPage<IZRomulatorSystem>> {
     const page = firstDefined(1, req.page);
     const size = firstDefined(Infinity, req.size);
@@ -68,6 +106,15 @@ export class ZRomulatorSystemsService implements IZRomulatorSystemsService {
     return new ZPageBuilder().data(data).count(count).build();
   }
 
+  /**
+   * Fetches a system record by ID.
+   *
+   * @param id -
+   *        The system identifier.
+   *
+   * @returns
+   *        The matching system.
+   */
   public async get(id: string): Promise<IZRomulatorSystem> {
     // The system path should be the slug itself.
     if (!isSystemId(id)) {

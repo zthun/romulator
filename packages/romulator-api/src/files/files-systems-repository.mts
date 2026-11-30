@@ -14,6 +14,9 @@ import {
   ZRomulatorFilesRepositoryToken,
 } from "./files-repository.mjs";
 
+/**
+ * The injection token for the systems catalog repository.
+ */
 export const ZRomulatorFilesSystemsRepositoryToken = Symbol(
   "files-systems-repository",
 );
@@ -24,27 +27,33 @@ export const ZRomulatorFilesSystemsRepositoryToken = Symbol(
  */
 export interface IZRomulatorFilesSystemsRepository {
   /**
-   * Reads all system entries in the systems.json file and combines
-   * them with the existing system list in the games directory
+   * Combines supported system directories with metadata in
+   * `.info/systems.json`.
    *
    * @returns
-   *        A list of all the systems that are in the games
-   *        directory decorated with the content data in systems.json
-   *        in the .info directory.
+   *        A map of detected systems keyed by system ID.
    */
   systems(): Promise<Map<ZRomulatorSystemId, IZRomulatorSystem>>;
 }
 
+/**
+ * Builds system records by matching system directories to metadata.
+ */
 @Injectable()
 export class ZRomulatorFilesSystemsRepository implements IZRomulatorFilesSystemsRepository {
   /**
    * Initializes a new instance of this object.
+   *
+   * @param _filesRepository -
+   *        The file index used to find system directories and read their
+   *        metadata.
    */
   public constructor(
     @Inject(ZRomulatorFilesRepositoryToken)
     private _filesRepository: IZRomulatorFilesRepository,
   ) {}
 
+  /** {@inheritDoc IZRomulatorFilesSystemsRepository.systems} */
   public async systems(): Promise<Map<ZRomulatorSystemId, IZRomulatorSystem>> {
     const info = await this._filesRepository.info("systems");
     const json = await this._filesRepository.json(info);

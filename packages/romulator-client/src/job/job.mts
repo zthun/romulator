@@ -62,8 +62,8 @@ export class ZJobBuilder {
    * Sets the unique identifier for the job.
    *
    * @param val -
-   *        Job id.  If this is falsy, then the id
-   *        is cleared.
+   *        The job ID. Omit it to clear the ID.
+   *
    * @returns
    *        This builder.
    */
@@ -127,7 +127,7 @@ export class ZJobBuilder {
   }
 
   /**
-   * Sets the state status to idle and the percent to 0.
+   * Sets the status to idle.
    *
    * @returns
    *        This object.
@@ -159,7 +159,7 @@ export class ZJobBuilder {
   public failed = this.status.bind(this, ZJobStatus.Failed);
 
   /**
-   * Sets the state status to success and the percent to 100.
+   * Sets the status to success.
    *
    * @returns
    *        This object.
@@ -167,13 +167,13 @@ export class ZJobBuilder {
   public success = this.status.bind(this, ZJobStatus.Success);
 
   /**
-   * Sets the percent value.
+   * Clamps progress to 0 through 100 and rounds it to the nearest integer.
    *
    * @param val -
-   *        The percentage of the job complete
+   *        The percentage complete. Omit it to clear progress.
    *
    * @returns
-   *        This object.
+   *        This builder.
    */
   public percent(val?: number) {
     this._job.percent = val;
@@ -213,7 +213,7 @@ export class ZJobBuilder {
    * Sets the date and time when the job was created.
    *
    * @param val -
-   *        The iso string representation of the job creation date.
+   *        The ISO string representation of the job creation date.
    *
    * @returns
    *        This object.
@@ -227,9 +227,7 @@ export class ZJobBuilder {
    * Removes information about the job that does not need to be written
    * to a job file.
    *
-   * This removes any created and updated date as the file's audit
-   * information is source of truth for these.  The id is also removed
-   * as the file name serves as an id.
+   * The file creation time supplies the date and the filename supplies the ID.
    *
    * @returns
    *        This object.
@@ -242,7 +240,14 @@ export class ZJobBuilder {
   }
 
   /**
-   * Attempts to parse a job from a candidate job file.
+   * Loads the job type, status, progress, and context from a candidate file
+   * record. The job ID and creation date are preserved.
+   *
+   * @param candidate -
+   *        The parsed contents of a job file.
+   *
+   * @returns
+   *        This builder.
    */
   public parse(candidate: unknown) {
     const type = get(candidate, "type");

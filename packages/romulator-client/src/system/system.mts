@@ -35,9 +35,9 @@ export interface IZRomulatorSystem {
   id: ZRomulatorSystemId;
 
   /**
-   * The list of file extensions that system supports.
+   * The supported file extensions, including the leading dot.
    *
-   * Extensions, zip and 7z, should always be in this list.
+   * The builder includes `.zip` and `.7z` by default.
    */
   extensions: string[];
 
@@ -260,7 +260,7 @@ export class ZRomulatorSystemBuilder {
   }
 
   /**
-   * Adds to the extension list.
+   * Adds normalized lowercase extensions and removes duplicates.
    *
    * @param extension -
    *        The extension or list of extensions to add.

@@ -28,21 +28,46 @@ import { find } from "lodash-es";
 
 import { ZRomulatorConfigKnown } from "./config-known.mjs";
 
+/**
+ * The injection token for the settings service.
+ */
 export const ZRomulatorConfigsToken = Symbol("configs");
 
+/**
+ * Lists, reads, and updates settings records.
+ */
 export interface IZRomulatorConfigsService
   extends IZRestfulUpdate<IZRomulatorConfig>, IZRestfulGet<IZRomulatorConfig> {
+  /**
+   * Queries settings records.
+   *
+   * @param req -
+   *        The paging, filtering, search, and sorting options.
+   *
+   * @returns
+   *        The requested page and total matching count.
+   */
   list(req: IZDataRequest): Promise<IZPage<IZRomulatorConfig>>;
 }
 
+/**
+ * Loads and persists settings records in JSON files.
+ */
 @Injectable()
 export class ZRomulatorConfigsService implements IZRomulatorConfigsService {
   private _logger: IZLogger;
 
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _logger -
+   *        The logger for settings reads and writes.
+   */
   public constructor(@Inject(ZLoggerToken) _logger: IZLogger) {
     this._logger = new ZLoggerContext("ZRomulatorConfigsService", _logger);
   }
 
+  /** {@inheritDoc IZRomulatorConfigsService.list} */
   public async list(req: IZDataRequest): Promise<IZPage<IZRomulatorConfig>> {
     const page = firstDefined(1, req.page);
     const size = firstDefined(Infinity, req.size);
@@ -67,6 +92,20 @@ export class ZRomulatorConfigsService implements IZRomulatorConfigsService {
       .build();
   }
 
+  /**
+   * Loads a settings group and its persisted contents.
+   *
+   * @param id -
+   *        The settings group identifier.
+   *
+   * @returns
+   *        The settings record with its JSON contents, or empty contents if the
+   *        file cannot be read or parsed.
+   *
+   * @throws
+   *        The promise rejects with a `NotFoundException` for an unknown
+   *        settings group.
+   */
   public async get<T>(
     id: ZRomulatorConfigId,
   ): Promise<Required<IZRomulatorConfig<T>>> {
@@ -94,6 +133,21 @@ export class ZRomulatorConfigsService implements IZRomulatorConfigsService {
     return Promise.resolve(result as Required<IZRomulatorConfig<T>>);
   }
 
+  /**
+   * Shallowly merges new settings values into the persisted JSON.
+   *
+   * @param id -
+   *        The settings group identifier.
+   * @param record -
+   *        The record containing the settings values to merge.
+   *
+   * @returns
+   *        The settings record with the updated contents.
+   *
+   * @throws
+   *        The promise rejects with a `NotFoundException` for an unknown group
+   *        or an `InternalServerErrorException` if the file cannot be written.
+   */
   public async update<T>(
     id: ZRomulatorConfigId,
     record: Pick<IZRomulatorConfig, "contents">,

@@ -8,6 +8,9 @@ import {
   ZRomulatorSystemsToken,
 } from "./systems-service.mjs";
 
+/**
+ * Registers the system catalog controller and service.
+ */
 @Module({
   imports: [ZRomulatorFilesModule, ZLoggerModule],
   controllers: [ZRomulatorSystemsController],

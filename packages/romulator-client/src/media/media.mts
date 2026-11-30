@@ -29,7 +29,7 @@ export interface IZRomulatorMedia {
   type?: ZRomulatorMediaType;
 
   /**
-   * The id slug of the game if this media represents game media.
+   * The game file stem in kebab case, when the asset belongs to a game.
    */
   game?: string;
 
@@ -39,47 +39,114 @@ export interface IZRomulatorMedia {
   fileName?: string;
 
   /**
-   * The full url path for the media.
+   * The file path or URL for the media.
    */
   url?: string;
 }
 
 /**
- * A builder for the media object.
+ * Builds media records from file paths or individual fields.
  */
 export class ZRomulatorMediaBuilder {
   private _media: IZRomulatorMedia = {};
 
+  /**
+   * Sets the media identifier.
+   *
+   * @param id -
+   *        The identifier used to look up the asset.
+   *
+   * @returns
+   *        This builder.
+   */
   public id(id: string) {
     this._media.id = id;
     return this;
   }
 
+  /**
+   * Sets the media category.
+   *
+   * @param type -
+   *        The game or system media category.
+   *
+   * @returns
+   *        This builder.
+   */
   public type(type: ZRomulatorMediaType) {
     this._media.type = type;
     return this;
   }
 
+  /**
+   * Associates the asset with a system.
+   *
+   * @param system -
+   *        The supported system identifier.
+   *
+   * @returns
+   *        This builder.
+   */
   public system(system: ZRomulatorSystemId) {
     this._media.system = system;
     return this;
   }
 
+  /**
+   * Sets or clears the game slug.
+   *
+   * @param game -
+   *        The game file stem in kebab case, or `undefined` for system media.
+   *
+   * @returns
+   *        This builder.
+   */
   public game(game: string | undefined) {
     this._media.game = game;
     return this;
   }
 
+  /**
+   * Sets the file name.
+   *
+   * @param name -
+   *        The base file name including its extension.
+   *
+   * @returns
+   *        This builder.
+   */
   public filename(name: string) {
     this._media.fileName = name;
     return this;
   }
 
+  /**
+   * Sets the asset location.
+   *
+   * @param url -
+   *        The file path or URL for the asset.
+   *
+   * @returns
+   *        This builder.
+   */
   public url(url: string) {
     this._media.url = url;
     return this;
   }
 
+  /**
+   * Fills media fields from a path.
+   *
+   * Recognizes system files ending in `<system>/<type>.<ext>` and game files
+   * ending in `<system>/<type>/<game>.<ext>`. For other paths, records the path
+   * and any file name present.
+   *
+   * @param path -
+   *        A slash-delimited path to the media asset.
+   *
+   * @returns
+   *        This builder.
+   */
   public from(path: string) {
     const hierarchy = path.split(sep);
     let builder = this.url(path);
@@ -121,6 +188,12 @@ export class ZRomulatorMediaBuilder {
     return builder;
   }
 
+  /**
+   * Builds a snapshot of the media record.
+   *
+   * @returns
+   *        A copy of the media record with undefined fields omitted.
+   */
   public build() {
     const clone = structuredClone(this._media);
     return omitBy(clone, isUndefined) as IZRomulatorMedia;

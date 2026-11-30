@@ -12,18 +12,15 @@ export const ZRomulatorMediaGeneratorToken = Symbol("media-generator");
  */
 export interface IZRomulatorMediaGenerator {
   /**
-   * Generates a wheel image with a given name.
-   *
-   * A wheel is 373x187 pixels. It'll have a transparent background
-   * with the name in uppercase It will display the name
-   * in the middle of the wheel image.  It assumes it will live on a
-   * dark background so the name will be white.
+   * Generates a 373 × 187 SVG logo with centered uppercase white text on a
+   * transparent background.
    *
    * @param name -
-   *        The name to place in the middle of the wheel image.
+   *        The text to render. An empty or whitespace-only value is rendered as
+   *        a question mark.
    *
    * @returns
-   *        A buffer with the generated wheel.
+   *        A promise that resolves to a buffer containing the SVG.
    */
   generate(name: string): Promise<Buffer>;
 }
@@ -33,6 +30,7 @@ export interface IZRomulatorMediaGenerator {
  */
 @Injectable()
 export class ZRomulatorMediaGenerator implements IZRomulatorMediaGenerator {
+  /** {@inheritDoc IZRomulatorMediaGenerator.generate} */
   public generate(name: string): Promise<Buffer> {
     const width = 373;
     const height = 187;

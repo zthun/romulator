@@ -1,8 +1,11 @@
 import { keyBy } from "lodash-es";
 
+/**
+ * Identifies the media categories stored for individual games.
+ */
 export enum ZRomulatorGameMediaType {
   /**
-   * A 3d representation of the box art.
+   * A 3D representation of the box art.
    */
   Box3d = "3dboxes",
   /**
@@ -30,11 +33,11 @@ export enum ZRomulatorGameMediaType {
    */
   PhysicalMedia = "physicalmedia",
   /**
-   * An in game screenshot showcasing gameplay.
+   * An in-game screenshot of gameplay.
    */
   Screenshot = "screenshots",
   /**
-   * An in game screenshot of the title screen.
+   * An in-game screenshot of the title screen.
    */
   Title = "titlescreens",
   /**
@@ -79,6 +82,15 @@ const ZRomulatorGameMediaTypeMap = keyBy(
   Object.values(ZRomulatorGameMediaType),
 );
 
+/**
+ * Checks whether a value is a supported system media category.
+ *
+ * @param candidate -
+ *        The value to check.
+ *
+ * @returns
+ *        `true` if the value matches a system media type string.
+ */
 export function isSystemMediaType(
   candidate: any,
 ): candidate is ZRomulatorSystemMediaType {
@@ -91,6 +103,15 @@ export function isSystemMediaType(
   );
 }
 
+/**
+ * Checks whether a value is a supported game media category.
+ *
+ * @param candidate -
+ *        The value to check.
+ *
+ * @returns
+ *        `true` if the value matches a game media type string.
+ */
 export function isGameMediaType(
   candidate: any,
 ): candidate is ZRomulatorGameMediaType {
@@ -100,6 +121,15 @@ export function isGameMediaType(
   );
 }
 
+/**
+ * Checks whether a value is a supported system or game media category.
+ *
+ * @param candidate -
+ *        The value to check.
+ *
+ * @returns
+ *        `true` if the value matches a system or game media type string.
+ */
 export function isMediaType(candidate: any): candidate is ZRomulatorMediaType {
   return isSystemMediaType(candidate) || isGameMediaType(candidate);
 }

@@ -30,16 +30,44 @@ import {
   ZRomulatorFilesSystemsRepositoryToken,
 } from "../files/files-systems-repository.mjs";
 
+/**
+ * The injection token for the games service.
+ */
 export const ZRomulatorGamesToken = Symbol("romulator-games-service");
 
+/**
+ * The browser service for retrieving games.
+ */
 export interface IZRomulatorGamesService extends IZRestfulGet<IZRomulatorGame> {
+  /**
+   * Queries games.
+   *
+   * @param req -
+   *        The paging, filtering, search, and sorting options.
+   *
+   * @returns
+   *        The requested page and total matching count.
+   */
   list(req: IZDataRequest): Promise<IZPage<IZRomulatorGame>>;
 }
 
+/**
+ * Queries games for the REST API.
+ */
 @Injectable()
 export class ZRomulatorGamesService implements IZRomulatorGamesService {
   private readonly _logger: IZLogger;
 
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _systemsRepository -
+   *        The system catalog used to match search terms against system names.
+   * @param _filesRepository -
+   *        The repository that supplies game records.
+   * @param logger -
+   *        The logger for game queries.
+   */
   public constructor(
     @Inject(ZRomulatorFilesSystemsRepositoryToken)
     private readonly _systemsRepository: IZRomulatorFilesSystemsRepository,
@@ -51,6 +79,7 @@ export class ZRomulatorGamesService implements IZRomulatorGamesService {
     this._logger = new ZLoggerContext("ZRomulatorGamesService", logger);
   }
 
+  /** {@inheritDoc IZRomulatorGamesService.list} */
   public async list(req: IZDataRequest): Promise<IZPage<IZRomulatorGame>> {
     const msg = `Searching for games`;
     this._logger.log(new ZLogEntryBuilder().info().message(msg).build());
@@ -91,6 +120,19 @@ export class ZRomulatorGamesService implements IZRomulatorGamesService {
     return new ZPageBuilder().count(count).data(data).build();
   }
 
+  /**
+   * Looks up a game by ID.
+   *
+   * @param id -
+   *        The identifier of the requested record.
+   *
+   * @returns
+   *        The matching record.
+   *
+   * @throws
+   *        The promise rejects with a `NotFoundException` when the game cannot
+   *        be found.
+   */
   public async get(id: string): Promise<IZRomulatorGame> {
     const filter = new ZFilterBinaryBuilder()
       .subject("id")

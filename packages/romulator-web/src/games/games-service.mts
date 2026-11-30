@@ -9,9 +9,15 @@ import { createContext, use } from "react";
 
 import { ZRomulatorEnvironmentBuilder } from "../environment/environment.mjs";
 
+/**
+ * The browser service for retrieving games.
+ */
 export interface IZRomulatorGamesService
   extends IZRestfulGet<IZRomulatorGame>, IZDataSource<IZRomulatorGame> {}
 
+/**
+ * Creates the games service using the default API URL.
+ */
 export function createDefaultGamesService(): IZRomulatorGamesService {
   const { api } = new ZRomulatorEnvironmentBuilder().build();
   const endpoint = new ZUrlBuilder().parse(api).append("games").build();
@@ -19,12 +25,27 @@ export function createDefaultGamesService(): IZRomulatorGamesService {
   return new ZRestfulService<IZRomulatorGame>(http, endpoint);
 }
 
+/**
+ * Supplies the games service to React consumers.
+ */
 export const ZRomulatorGamesServiceContext = createContext(
   createDefaultGamesService(),
 );
 
+/**
+ * Returns the games service from React context.
+ */
 export const useGamesService = () => use(ZRomulatorGamesServiceContext);
 
+/**
+ * Loads a game by ID.
+ *
+ * @param id -
+ *        The game identifier.
+ *
+ * @returns
+ *        The asynchronous state for the API request.
+ */
 export const useGame = (id: string) => {
   const service = useGamesService();
 

@@ -66,6 +66,9 @@ const ContentTypeDisplay: Record<ZRomulatorSystemContentType, string> = {
   [ZRomulatorSystemContentType.Unknown]: "?",
 };
 
+/**
+ * Renders system metadata, system media, and the games for that system.
+ */
 export function ZRomulatorSystemPage() {
   const { id } = useParams();
   const { error } = useFashionTheme();

@@ -22,8 +22,17 @@ import {
 import { useMediaService } from "../media/media-service.js";
 import { useGamesService } from "./games-service.mjs";
 
+/**
+ * The query props for the game catalog grid.
+ */
 export interface IZRomulatorGamesList extends IZComponentValue<IZDataRequest> {}
 
+/**
+ * Renders game tiles for a catalog query.
+ *
+ * @param props -
+ *        The query used to select the games.
+ */
 export function ZRomulatorGamesList(props: IZRomulatorGamesList) {
   const { value, onValueChange } = props;
   const [request, setRequest] = useAmbassadorState(

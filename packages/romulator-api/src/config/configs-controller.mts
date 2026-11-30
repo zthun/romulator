@@ -21,14 +21,32 @@ import { ZRomulatorConfigUpdateDto } from "./config-update.mjs";
 import type { IZRomulatorConfigsService } from "./configs-service.mjs";
 import { ZRomulatorConfigsToken } from "./configs-service.mjs";
 
+/**
+ * Handles HTTP requests under `/api/configs`.
+ */
 @ApiTags("Configs")
 @Controller("configs")
 export class ZRomulatorConfigsController {
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _configs -
+   *        The service that handles settings groups requests.
+   */
   public constructor(
     @Inject(ZRomulatorConfigsToken)
     private readonly _configs: IZRomulatorConfigsService,
   ) {}
 
+  /**
+   * Lists settings groups.
+   *
+   * @param query -
+   *        The HTTP query parameters for the page.
+   *
+   * @returns
+   *        The requested page and total matching count.
+   */
   @Get()
   public async list(
     @Query() query: IZDataRequestQuery,
@@ -37,6 +55,17 @@ export class ZRomulatorConfigsController {
     return this._configs.list(request);
   }
 
+  /**
+   * Updates the persisted contents of a settings group.
+   *
+   * @param identification -
+   *        The settings group identifier.
+   * @param payload -
+   *        The new values to merge into the current contents.
+   *
+   * @returns
+   *        The updated settings record.
+   */
   @ApiParam({
     type: "string",
     name: "identification",
@@ -62,6 +91,19 @@ export class ZRomulatorConfigsController {
     return this._configs.update(identification, payload);
   }
 
+  /**
+   * Retrieves a settings record by ID.
+   *
+   * @param identification -
+   *        The identifier of the requested record.
+   *
+   * @returns
+   *        The matching record.
+   *
+   * @throws
+   *        The promise rejects with a `NotFoundException` when the record
+   *        cannot be found.
+   */
   @ApiParam({
     type: "string",
     name: "identification",

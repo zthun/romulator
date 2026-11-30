@@ -15,6 +15,9 @@ import { ZSizeFixed } from "@zthun/fashion-tailor";
 import { ZHorizontalAnchor } from "@zthun/helpful-fn";
 import { useMemo, useState } from "react";
 
+/**
+ * Renders the navigation button and drawer.
+ */
 export function ZRomulatorMenu() {
   const [expanded, setExpanded] = useState(false);
   const open = useMemo(() => setExpanded.bind(null, true), []);

@@ -39,18 +39,61 @@ import { ZRomulatorFilesRepositoryToken } from "../files/files-repository.mjs";
 import type { IZRomulatorMediaGenerator } from "./media-generator.mjs";
 import { ZRomulatorMediaGeneratorToken } from "./media-generator.mjs";
 
+/**
+ * The injection token for the media service.
+ */
 export const ZRomulatorMediaToken = Symbol("romulator-media-service");
 
+/**
+ * Lists, streams, and deletes media assets.
+ */
 export interface IZRomulatorMediaService
   extends IZRestfulGet<IZRomulatorMedia>, IZRestfulDelete {
+  /**
+   * Queries media.
+   *
+   * @param req -
+   *        The paging, filtering, search, and sorting options.
+   *
+   * @returns
+   *        The requested page and total matching count.
+   */
   list(req: IZDataRequest): Promise<IZPage<IZRomulatorMedia>>;
+  /**
+   * Streams an asset or generates a fallback SVG when the file is missing.
+   *
+   * @param id -
+   *        The requested media identifier.
+   * @param accept -
+   *        The comma-separated media types accepted by the client.
+   *
+   * @returns
+   *        The file stream or generated image.
+   *
+   * @throws
+   *        The promise rejects with a `NotAcceptableException` when the client
+   *        does not accept the response media type.
+   */
   download(id: string, accept: string): Promise<StreamableFile>;
 }
 
+/**
+ * Serves media from the library and generates fallback images.
+ */
 @Injectable()
 export class ZRomulatorMediaService implements IZRomulatorMediaService {
   private _logger: IZLogger;
 
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _generator -
+   *        The generator used for fallback assets.
+   * @param _files -
+   *        The index of files in the games media directory.
+   * @param logger -
+   *        The logger for media operations.
+   */
   public constructor(
     @Inject(ZRomulatorMediaGeneratorToken)
     private _generator: IZRomulatorMediaGenerator,
@@ -70,6 +113,7 @@ export class ZRomulatorMediaService implements IZRomulatorMediaService {
       .filter((media) => !!media.id);
   }
 
+  /** {@inheritDoc IZRomulatorMediaService.list} */
   public async list(req: IZDataRequest): Promise<IZPage<IZRomulatorMedia>> {
     let msg = `Querying media`;
     this._logger.log(new ZLogEntryBuilder().info().message(msg).build());
@@ -96,6 +140,19 @@ export class ZRomulatorMediaService implements IZRomulatorMediaService {
     return firstDefined(null, mediaList[index]);
   }
 
+  /**
+   * Looks up a media record by ID.
+   *
+   * @param id -
+   *        The identifier of the requested record.
+   *
+   * @returns
+   *        The matching record.
+   *
+   * @throws
+   *        The promise rejects with a `NotFoundException` when the media cannot
+   *        be found.
+   */
   public async get(id: string): Promise<IZRomulatorMedia> {
     const time = new Date();
     let log = `Searching for media with id, ${id}.`;
@@ -117,6 +174,7 @@ export class ZRomulatorMediaService implements IZRomulatorMediaService {
     return media;
   }
 
+  /** {@inheritDoc IZRomulatorMediaService.download} */
   public async download(id: string, accept: string): Promise<StreamableFile> {
     const log = `Download request received for ${id}`;
     this._logger.log(new ZLogEntryBuilder().info().message(log).build());
@@ -171,6 +229,19 @@ export class ZRomulatorMediaService implements IZRomulatorMediaService {
     });
   }
 
+  /**
+   * Deletes the file for a media record.
+   *
+   * @param id -
+   *        The media identifier.
+   *
+   * @returns
+   *        A promise that resolves once the file is deleted.
+   *
+   * @throws
+   *        The promise rejects with a `NotFoundException` for missing media or
+   *        a `ForbiddenException` if deleting the file fails.
+   */
   public async delete(id: string): Promise<void> {
     const { url } = await this.get(id);
     const _url = firstDefined("", url);

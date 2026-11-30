@@ -14,6 +14,9 @@ import { useState } from "react";
 import { ZJobTile } from "./job-tile.js";
 import { useJobsService } from "./jobs-service.js";
 
+/**
+ * Renders the list of persisted jobs.
+ */
 export function ZRomulatorJobsPage() {
   const jobs = useJobsService();
   const [request, setRequest] = useState(() =>

@@ -18,6 +18,9 @@ import { useCallback } from "react";
 
 import { useSetting, useSettingsService } from "./settings-service.mjs";
 
+/**
+ * Renders the form for editing a settings group.
+ */
 export function ZRomulatorSettingPage() {
   const { id } = useParams();
   const [setting, setSetting] = useSetting(id as ZRomulatorConfigId);

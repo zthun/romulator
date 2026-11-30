@@ -15,8 +15,17 @@ import { type IZJob } from "@zthun/romulator-client";
 import { useJobStatusMetadata } from "./use-job-status-metadata.js";
 import { useJobTypeMetadata } from "./use-job-type-metadata.js";
 
+/**
+ * The job record displayed by a tile.
+ */
 export interface IZJobTile extends Required<IZComponentValueReadonly<IZJob>> {}
 
+/**
+ * Renders a job’s type, status, and progress.
+ *
+ * @param props -
+ *        The job record to display.
+ */
 export function ZJobTile(props: IZJobTile) {
   const { value } = props;
   const { body } = useFashionTheme();

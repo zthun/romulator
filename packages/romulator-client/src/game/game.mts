@@ -239,8 +239,8 @@ export class ZRomulatorGameBuilder {
   }
 
   /**
-   * Attempts to parse a game from a game entry in a system.json game
-   * list.
+   * Applies descriptive metadata from an entry in `.info/<system>.json`.
+   * The existing game ID, system, and file path are preserved.
    *
    * @param candidate -
    *        The candidate to parse.

@@ -63,6 +63,12 @@ export interface IZRomulatorMediaCard {
   type: ZRomulatorMediaType;
 }
 
+/**
+ * Renders an image for a game or system.
+ *
+ * @param props -
+ *        The target identifier and media type.
+ */
 export function ZRomulatorMediaCard(props: IZRomulatorMediaCard) {
   const { identifier, type } = props;
   const media = useMediaService();

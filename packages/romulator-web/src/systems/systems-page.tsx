@@ -34,6 +34,9 @@ const DefaultSystemRequest = new ZDataRequestBuilder()
   .sort(DefaultSystemSortOrder)
   .build();
 
+/**
+ * Renders the list of systems detected in the game library.
+ */
 export function ZRomulatorSystemsPage() {
   const { body } = useFashionTheme();
   const navigate = useNavigate();

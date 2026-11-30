@@ -5,6 +5,15 @@ import { firstDefined, ZEnumInfoBuilder } from "@zthun/helpful-fn";
 import { ZJobStatus } from "@zthun/romulator-client";
 import { useMemo } from "react";
 
+/**
+ * Gets the display label, description, and icon for a job status.
+ *
+ * @param status -
+ *        The job status, which defaults to idle.
+ *
+ * @returns
+ *        The display metadata for the status.
+ */
 export function useJobStatusMetadata(status?: ZJobStatus) {
   const lookup = useMemo<Record<ZJobStatus, IZEnumInfo<ZJobStatus>>>(
     () => ({

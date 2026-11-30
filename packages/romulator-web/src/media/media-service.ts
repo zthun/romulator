@@ -79,16 +79,20 @@ export interface IZRomulatorMediaService {
  * An implementation of the IZRomulatorMediaService.
  */
 export class ZRomulatorMediaService implements IZRomulatorMediaService {
+  /**
+   * The relative REST path segment for media.
+   */
   public static readonly Endpoint = "media";
 
   /**
    * Initializes a new instance of this object.
    *
    * @param _environment -
-   *        The environment service.
+   *        The browser configuration that supplies the API base URL.
    */
   public constructor(private readonly _environment: IZRomulatorEnvironment) {}
 
+  /** {@inheritDoc IZRomulatorMediaService.url} */
   public url(
     target: IZRomulatorSystem | IZRomulatorGame | string,
     type: ZRomulatorMediaType,
@@ -103,13 +107,22 @@ export class ZRomulatorMediaService implements IZRomulatorMediaService {
   }
 }
 
+/**
+ * Creates the media service using the default API URL.
+ */
 export function createDefaultMediaService(): IZRomulatorMediaService {
   const environment = new ZRomulatorEnvironmentBuilder().build();
   return new ZRomulatorMediaService(environment);
 }
 
+/**
+ * Supplies the media service to React consumers.
+ */
 export const ZRomulatorMediaServiceContext = createContext(
   createDefaultMediaService(),
 );
 
+/**
+ * Returns the media service from React context.
+ */
 export const useMediaService = () => use(ZRomulatorMediaServiceContext);

@@ -40,6 +40,9 @@ import { flatten } from "lodash-es";
 import type { IZRomulatorConfigsService } from "../config/configs-service.mjs";
 import { ZRomulatorConfigsToken } from "../config/configs-service.mjs";
 
+/**
+ * The injection token for the game library file index.
+ */
 export const ZRomulatorFilesRepositoryToken = Symbol("files-repository");
 
 /**
@@ -141,6 +144,9 @@ export interface IZRomulatorFilesRepository {
   dispose(): Promise<void>;
 }
 
+/**
+ * Indexes the game library and reads its metadata files.
+ */
 @Injectable()
 export class ZRomulatorFilesRepository implements IZRomulatorFilesRepository {
   private static readonly MediaFolderName = ".media";
@@ -159,6 +165,16 @@ export class ZRomulatorFilesRepository implements IZRomulatorFilesRepository {
   private _globs: string[];
   private _systems: string[];
 
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _configs -
+   *        The service that supplies the current games folder setting.
+   * @param _fileSystem -
+   *        The file system used to discover system directories.
+   * @param logger -
+   *        The logger used for file read failures.
+   */
   public constructor(
     @Inject(ZRomulatorConfigsToken)
     private readonly _configs: IZRomulatorConfigsService,
@@ -173,6 +189,7 @@ export class ZRomulatorFilesRepository implements IZRomulatorFilesRepository {
     this._logger = new ZLoggerContext("ZRomulatorFilesRepository", logger);
   }
 
+  /** {@inheritDoc IZRomulatorFilesRepository.gamesFolder} */
   public async gamesFolder() {
     const config = await this._configs.get(ZRomulatorConfigId.Games);
     const { gamesFolder } = new ZRomulatorConfigGamesBuilder()
@@ -183,20 +200,24 @@ export class ZRomulatorFilesRepository implements IZRomulatorFilesRepository {
     return detokenize(_gamesFolder, env);
   }
 
+  /** {@inheritDoc IZRomulatorFilesRepository.mediaFolder} */
   public async mediaFolder() {
     const gamesFolder = await this.gamesFolder();
     return resolve(gamesFolder, ZRomulatorFilesRepository.MediaFolderName);
   }
 
+  /** {@inheritDoc IZRomulatorFilesRepository.infoFolder} */
   public async infoFolder() {
     const gamesFolder = await this.gamesFolder();
     return resolve(gamesFolder, ZRomulatorFilesRepository.InfoFolderName);
   }
 
+  /** {@inheritDoc IZRomulatorFilesRepository.dispose} */
   public async dispose() {
     await this._repository.reset();
   }
 
+  /** {@inheritDoc IZRomulatorFilesRepository.init} */
   public async init(): Promise<IZFileRepository> {
     const path = await this.gamesFolder();
 
@@ -209,6 +230,7 @@ export class ZRomulatorFilesRepository implements IZRomulatorFilesRepository {
     return this._repository;
   }
 
+  /** {@inheritDoc IZRomulatorFilesRepository.media} */
   public async media() {
     const repository = await this.init();
     const folder = `${await this.mediaFolder()}/`;
@@ -226,6 +248,7 @@ export class ZRomulatorFilesRepository implements IZRomulatorFilesRepository {
     return repository.retrieve(request);
   }
 
+  /** {@inheritDoc IZRomulatorFilesRepository.info} */
   public async info(id?: "systems" | ZRomulatorSystemId) {
     // The info json files are json files that contain arrays of games grouped by systems,
     // or systems.json which describes system information.
@@ -235,6 +258,7 @@ export class ZRomulatorFilesRepository implements IZRomulatorFilesRepository {
     return this._repository.get(path);
   }
 
+  /** {@inheritDoc IZRomulatorFilesRepository.json} */
   public async json(node: IZFileSystemNode): Promise<unknown> {
     if (node == null) {
       return null;
@@ -251,6 +275,7 @@ export class ZRomulatorFilesRepository implements IZRomulatorFilesRepository {
     }
   }
 
+  /** {@inheritDoc IZRomulatorFilesRepository.systems} */
   public async systems() {
     // Systems use directories.  There's a maximum limit of about 200 systems.
     // Since we don't actually need to read any metadata or scan through thousands
@@ -266,6 +291,7 @@ export class ZRomulatorFilesRepository implements IZRomulatorFilesRepository {
     });
   }
 
+  /** {@inheritDoc IZRomulatorFilesRepository.games} */
   public async games(systems: IZRomulatorSystem[]) {
     const repository = await this.init();
     const folder = await this.gamesFolder();

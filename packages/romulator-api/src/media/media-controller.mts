@@ -18,14 +18,32 @@ import type { Request } from "express";
 import type { IZRomulatorMediaService } from "./media-service.mjs";
 import { ZRomulatorMediaToken } from "./media-service.mjs";
 
+/**
+ * Handles HTTP requests under `/api/media`.
+ */
 @ApiTags("Media")
 @Controller("media")
 export class ZRomulatorMediaController {
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param _media -
+   *        The service that handles media records requests.
+   */
   public constructor(
     @Inject(ZRomulatorMediaToken)
     private _media: IZRomulatorMediaService,
   ) {}
 
+  /**
+   * Lists media records.
+   *
+   * @param params -
+   *        The HTTP query parameters for the page.
+   *
+   * @returns
+   *        The requested page and total matching count.
+   */
   @ApiQuery({
     name: "page",
     required: false,
@@ -68,6 +86,22 @@ export class ZRomulatorMediaController {
     return this._media.list(request);
   }
 
+  /**
+   * Returns metadata for an asset if the request accepts JSON, or streams the
+   * asset otherwise.
+   *
+   * @param identification -
+   *        The media identifier.
+   * @param req -
+   *        The HTTP request containing the Accept header.
+   *
+   * @returns
+   *        The media record, file stream, or generated fallback image.
+   *
+   * @throws
+   *        The promise rejects when requested metadata is missing or the
+   *        requested stream type is unacceptable.
+   */
   @ApiParam({
     type: "string",
     name: "identification",
@@ -105,6 +139,15 @@ export class ZRomulatorMediaController {
       : this._media.download(identification, accept);
   }
 
+  /**
+   * Deletes the file associated with a media identifier.
+   *
+   * @param identification -
+   *        The media identifier.
+   *
+   * @returns
+   *        A promise that resolves once the file is deleted.
+   */
   @ApiParam({
     type: "string",
     name: "identification",

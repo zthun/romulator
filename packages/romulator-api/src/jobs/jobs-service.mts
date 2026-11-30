@@ -23,16 +23,42 @@ import {
   ZRomulatorJobsRepositoryToken,
 } from "./jobs-repository.mjs";
 
+/**
+ * The injection token for the jobs service.
+ */
 export const ZRomulatorJobsToken = Symbol("romulator-jobs-service");
 
+/**
+ * Reads jobs for the REST API.
+ */
 export interface IZRomulatorJobsService extends IZRestfulGet<IZJob> {
+  /**
+   * Queries jobs.
+   *
+   * @param req -
+   *        The paging, filtering, search, and sorting options.
+   *
+   * @returns
+   *        The requested page and total matching count.
+   */
   list(req: IZDataRequest): Promise<IZPage<IZJob>>;
 }
 
+/**
+ * Queries jobs for the REST API.
+ */
 @Injectable()
 export class ZRomulatorJobsService implements IZRomulatorJobsService {
   private _logger: IZLogger;
 
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param logger -
+   *        The logger for job queries.
+   * @param _files -
+   *        The repository that supplies job records.
+   */
   public constructor(
     @Inject(ZLoggerToken)
     logger: IZLogger,
@@ -42,6 +68,7 @@ export class ZRomulatorJobsService implements IZRomulatorJobsService {
     this._logger = new ZLoggerContext("ZRomulatorJobsService", logger);
   }
 
+  /** {@inheritDoc IZRomulatorJobsService.list} */
   public async list(req: IZDataRequest): Promise<IZPage<IZJob>> {
     let msg = "Querying jobs";
     this._logger.log(new ZLogEntryBuilder().info().message(msg).build());
@@ -68,6 +95,19 @@ export class ZRomulatorJobsService implements IZRomulatorJobsService {
     return new ZPageBuilder<IZJob>().data(data).count(count).build();
   }
 
+  /**
+   * Looks up a job by ID.
+   *
+   * @param id -
+   *        The identifier of the requested record.
+   *
+   * @returns
+   *        The matching record.
+   *
+   * @throws
+   *        The promise rejects with a `NotFoundException` when the job cannot
+   *        be found.
+   */
   public async get(id: string): Promise<IZJob> {
     const time = new Date();
     let msg = `Searching for job with id, ${id}`;

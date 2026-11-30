@@ -11,6 +11,9 @@ import { get } from "lodash-es";
 
 import { ZDir } from "../dir/dir.js";
 
+/**
+ * The injection token for the file-backed job repository.
+ */
 export const ZRomulatorJobsRepositoryToken = Symbol("jobs-repository");
 
 /**
@@ -18,21 +21,17 @@ export const ZRomulatorJobsRepositoryToken = Symbol("jobs-repository");
  */
 export interface IZRomulatorJobsRepository {
   /**
-   * Initializes the repository.
-   *
-   * This will setup the watch of the jobs directory and
-   * will then cancel all in progress jobs that cannot
-   * be resumed.
+   * Creates the jobs directory and starts watching for job files with the
+   * `.rjb` extension.
    */
   init(): Promise<void>;
 
   /**
-   * Gets all jobs in the repository.
+   * Loads recognized jobs from the index. The filename supplies the ID and the
+   * file creation time supplies the job creation date.
    *
    * @returns
-   *      All jobs that are in the jobs folder.
-   *      See {@link ZDir.jobs} for the location
-   *      of the jobs folder.
+   *        The parsed jobs with recognized types.
    */
   jobs(): Promise<IZJob[]>;
 }
@@ -44,12 +43,14 @@ export class ZRomulatorJobsRepository implements IZRomulatorJobsRepository {
   private _files = new ZFileRepository();
   private _stream = new ZStreamFile();
 
+  /** {@inheritDoc IZRomulatorJobsRepository.init} */
   public async init() {
     const dir = ZDir.jobs();
     await new ZStreamFolder().write(dir);
     await this._files.initialize(dir, ["**/*.rjb"]);
   }
 
+  /** {@inheritDoc IZRomulatorJobsRepository.jobs} */
   public async jobs(): Promise<IZJob[]> {
     const req = new ZDataRequestBuilder().build();
     const candidates = await this._files.retrieve(req);

@@ -3,12 +3,22 @@ import type { IZSerialize, ZOptional } from "@zthun/helpful-fn";
 import type { IZRomulatorPlayers } from "./players.mjs";
 
 /**
- * Represents a serializer for a players object.
+ * Serializes a player range for display.
  *
- * The serialized form of players is a single digit if min and max are equal, or
- * a range string of #min-#max if they are different.
+ * Equal bounds produce a single count. Different bounds produce a hyphenated
+ * range.
  */
 export class ZRomulatorPlayersSerialize implements IZSerialize<IZRomulatorPlayers> {
+  /**
+   * Formats a player count or range.
+   *
+   * @param candidate -
+   *        The player range to serialize.
+   *
+   * @returns
+   *        A count when the bounds match, a hyphenated range when they differ,
+   *        or `undefined` for a missing range.
+   */
   public serialize(
     candidate: ZOptional<IZRomulatorPlayers>,
   ): string | undefined {

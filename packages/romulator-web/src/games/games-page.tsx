@@ -17,6 +17,9 @@ const DefaultGameRequest = new ZDataRequestBuilder()
   .sort(DefaultGameSortOrder)
   .build();
 
+/**
+ * Renders the searchable game catalog.
+ */
 export function ZRomulatorGamesPage() {
   const [request, setRequest] = useState(DefaultGameRequest);
 

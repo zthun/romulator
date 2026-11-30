@@ -12,6 +12,9 @@ import {
   ZRomulatorMediaToken,
 } from "./media-service.mjs";
 
+/**
+ * Registers the media controller, service, and fallback image generator.
+ */
 @Module({
   imports: [ZLoggerModule, ZRomulatorFilesModule],
   controllers: [ZRomulatorMediaController],
